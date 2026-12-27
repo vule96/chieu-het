@@ -1,6 +1,6 @@
 # Chiếu Hết (Checkmate): ghi chú bàn giao
 
-Game cờ vua 3D cho Windows và Mac, tiếng Việt và tiếng Anh. Phần game là web thuần trong `www/` (ES module, không có bước build), vỏ app là Tauri 2. Bản hiện tại: 4.0.0, ngày 27/12/2026.
+Game cờ vua 3D cho Windows và Mac, tiếng Việt và tiếng Anh. Phần game là web thuần trong `www/` (ES module, không có bước build), vỏ app là Tauri 2. Bản hiện tại: 4.0.1, ngày 27/12/2026.
 
 Game có bốn kiểu ván (cờ thường, Quân ngẫu nhiên, Đấu tay đôi, Leo tháp tám tầng), máy đánh bốn cấp (Dễ 800, Vừa 1300, Khó 1900, Grand Master 2600 Elo), Cụ Rùa chỉ bài cho người mới (mỗi gợi ý có trang "Vì sao?" nói kĩ năng đang dùng, bản chất của nó và khai cuộc đang vào), ván tính Elo không trợ giúp, xem lại ván, Phim trận đấu, Sổ kĩ năng 47 mục với 141 thế để tập, 8 khai cuộc với 29 dòng, 11 thế cờ, 17 bàn cờ, hai bộ quân (quân gỗ và quân nhân vật), hoạt cảnh ăn quân. Bàn gỗ sáng tối theo giờ thật.
 
@@ -111,7 +111,7 @@ Sửa code game thì chạy `choi.py`. Sửa `explain.js`, `kinang.js`, `khaicuo
 - Lượt leo nằm ở `D.thap`, kỉ lục ở `D.thapKy`. Bỏ ván đang dở để đánh kiểu khác thì mất một mạng, có hỏi trước.
 - Luật Ba lần chiếu và Đồi Vua là biến thể có sẵn trong Stockfish (`UCI_Variant`), nên máy hiểu luật. Các luật còn lại do game tự xử, máy cờ chỉ thấy cờ thường.
 - Viện binh ghi thành đuôi của nước đi, ví dụ `g2g3+Nb1+nb8`, nên đi lại và xem lại đều đúng.
-- Không có mũi tên gợi ý tự hiện: người chơi có vài lượt hỏi Cụ Rùa mỗi tầng.
+- Không có mũi tên gợi ý tự hiện: người chơi có vài lượt hỏi Cụ Rùa mỗi tầng. Trong `step()`, `goi` là kiểu ván có gợi ý, `cham_` là kiểu ván có chấm: Đấu tay đôi có cái trước mà không có cái sau, đừng gộp lại.
 
 ## Phim trận đấu chạy ra sao
 
@@ -183,7 +183,7 @@ Sửa code game thì chạy `choi.py`. Sửa `explain.js`, `kinang.js`, `khaicuo
 - **Tốc độ trên máy thật.** Game được làm trên máy không có card đồ họa. Việc nên làm đầu tiên trên máy có card: chạy `python3 kiem-thu/toc-do.py`, nhất là cột đấu tay đôi. Chế độ `webkit` của script này chưa chạy thử lần nào.
 - **Cảm giác khi đấu tay đôi** (độ nhạy chuột, độ khó từng cấp) mới chỉ cân bằng mô phỏng, chưa có người chơi thật. Mức hiện tại: người lần đầu chơi thắng Dễ khoảng 83%, Vừa 50%, Khó 26%; người đã quen tay thắng Grand Master khoảng 54%. Số liệu ở `dau/luat.js` và `SKILL` trong `dau/may.js`; độ nhạy chuột có thanh kéo trong Cài đặt.
 - **Độ khó của Leo tháp** cũng chỉ đo bằng máy đánh thay người, 60 ván mỗi tầng: người mới thắng 78, 85, 82, 75, 71, 74, 67, 51% từ tầng một tới tầng tám, người đánh đỡ hơn thắng 95% trở lên. Chưa có người leo thật. Muốn dễ hay khó hơn thì sửa `may` và `dich` của tầng đó trong `TANG`.
-- **Bản Windows 4.0.0** chưa mở trên máy Windows thật. Đã kiểm: game chạy trong Chromium dưới đúng CSP của app, và app đóng gói cho Linux (WebKitGTK, cùng họ với app Mac) mở được, đánh được, vào được trận tay đôi. **Bản Mac** chưa đóng lại từ 2.0.0.
+- **Bản Windows**: 4.0.0 đã cài và chơi được trên máy thật (ở đó mới lộ lỗi Đấu tay đôi không có gợi ý, sửa trong 4.0.1). Lưu phim, tốc độ khung hình trên máy thật chưa kiểm. Đã kiểm ở máy làm game: game chạy trong Chromium dưới đúng CSP của app, và app đóng gói cho Linux (WebKitGTK, cùng họ với app Mac) mở được, đánh được, vào được trận tay đôi. **Bản Mac** chưa đóng lại từ 2.0.0.
 - **Lỗi nhỏ còn lại**, `bo-cuc.py` vẫn báo: tên bàn dài bị cắt bằng dấu ba chấm khi cửa sổ hẹp dưới 900 điểm ảnh; ở màn dọc, sổ phải cuộn khi bấm Vì sao và khi xem lại ván.
 - **App chưa ký số** nên máy khác tải về sẽ bị Mac và Windows cảnh báo. Trình duyệt hay chặn tải file `.exe` chưa ký, nên giao bản Windows bằng file `.zip`.
 

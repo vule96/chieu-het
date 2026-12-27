@@ -1,6 +1,6 @@
 [package]
 name = "chieu-het"
-version = "4.0.0"
+version = "4.0.1"
 description = "Cờ vua 3D trên bàn gỗ"
 license = "GPL-3.0-or-later"
 edition = "2021"

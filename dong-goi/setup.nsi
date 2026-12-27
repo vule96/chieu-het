@@ -1,4 +1,4 @@
-; Bộ cài Windows của bản 4.0.0, gọi từ windows.sh. Đổi số phiên bản ở đây khi ra bản mới.
+; Bộ cài Windows của bản 4.0.1, gọi từ windows.sh. Đổi số phiên bản ở đây khi ra bản mới.
 Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
@@ -19,10 +19,10 @@ SetCompressor /SOLID lzma
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Vietnamese"
-VIProductVersion "4.0.0.0"
+VIProductVersion "4.0.1.0"
 VIAddVersionKey /LANG=1066 "ProductName" "${APP}"
 VIAddVersionKey /LANG=1066 "FileDescription" "${APP}"
-VIAddVersionKey /LANG=1066 "FileVersion" "4.0.0"
+VIAddVersionKey /LANG=1066 "FileVersion" "4.0.1"
 VIAddVersionKey /LANG=1066 "LegalCopyright" "Vu Le"
 Function .onInit
   ${IfNot} ${RunningX64}
@@ -45,7 +45,7 @@ Section
   CreateShortCut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\Chieu Het.exe"
   CreateShortCut "$DESKTOP\${APP}.lnk" "$INSTDIR\Chieu Het.exe"
   WriteRegStr HKCU "${UN}" "DisplayName" "${APP}"
-  WriteRegStr HKCU "${UN}" "DisplayVersion" "4.0.0"
+  WriteRegStr HKCU "${UN}" "DisplayVersion" "4.0.1"
   WriteRegStr HKCU "${UN}" "Publisher" "Vu Le"
   WriteRegStr HKCU "${UN}" "DisplayIcon" "$INSTDIR\Chieu Het.exe"
   WriteRegStr HKCU "${UN}" "UninstallString" '"$INSTDIR\Go cai dat.exe"'

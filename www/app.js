@@ -174,7 +174,7 @@ async function step() {
   if (inGame() && G && !G.rev) {
     const g = G, n = g.moves.length, c = chessAt(g.start, g.moves), same = () => G === g && g.moves.length === n && inGame();
     if (g.wait || fighting) return;
-    const cham_ = !g.rated && g.kind !== 'dau' && g.kind !== 'thap';   // Đấu tay đôi và Leo tháp không chấm: thắng thua còn tùy trận đấu, tùy luật lạ
+    const goi = !g.rated && g.kind !== 'thap', cham_ = goi && g.kind !== 'dau';   // Leo tháp: tự nghĩ, bí thì xin. Đấu tay đôi: có gợi ý nhưng không chấm, vì thắng thua còn tùy trận đấu
     if (cham_ && n && !g.info[n - 1]) {
       const p = chessAt(g.start, g.moves, n - 1), fen = p.fen();
       if (p.turn() === g.me) {
@@ -190,7 +190,7 @@ async function step() {
       if (!same()) return; if (!m) { again = true; return; }
       await new Promise(r => setTimeout(r, Math.max(0, 700 - (Date.now() - t), 1500 - (Date.now() - (g.stamp || 0))))); await stage?.idle();   // để con dấu kịp đọc rồi máy mới đi
       if (same() && !g.over && !g.wait) await play(m);
-    } else if (cham_ && !cache.has(key(c.fen()))) { await evaluate(c.fen(), 900, 5); if (same()) render(); }
+    } else if (goi && !cache.has(key(c.fen()))) { await evaluate(c.fen(), 900, 5); if (same()) render(); }
   } else if ((scr === 'bai' && L?.ask) || (inGame() && G?.rev && !G.rev.busy)) {
     const f = curFen(); if ((cache.get(key(f))?.ms || 0) < 600 && !new Chess(f).isGameOver()) { await evaluate(f); if (curFen() === f) render(); else again = true; }
   }

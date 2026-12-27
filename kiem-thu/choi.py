@@ -119,6 +119,19 @@ with sync_playwright() as pw:
         pg.context.close(); pg = mo(p, truoc="Math.random=()=>.99"); dau(pg); di(pg, 'e4', 'd5'); pg.wait_for_selector('#dau .nhan'); pg.click('#dau [data-act=xucxac]'); ok('gieo xúc xắc thua thì mất quân ăn, quân kia đứng yên', cho(pg, "T_.G.moves[2]==='e4d5~'", 8) and pg.evaluate("settle(),stage.piece('e4')?.c!=='w'")); pg.click('.khay [data-act=undo]'); pg.evaluate('settle()'); ok('đi lại được cả nước ăn hụt', pg.evaluate("T_.G.moves.length===2&&stage.piece('e4').c==='w'"))
         dau(pg, moves=[], start='4k3/8/8/8/8/8/4p3/4K3 w - - 0 1'); di(pg, 'e1', 'e2'); pg.wait_for_timeout(200); ok('Vua ăn thì không phải đấu', pg.evaluate("T_.G.moves[0]==='e1e2'&&document.getElementById('dau').hidden")); pg.context.close()
 
+    if chuong('Gợi ý ở mọi kiểu ván'):   # bản 4.0.0 gửi đi thiếu gợi ý ở Đấu tay đôi mà không chương nào hay
+        co = "!!document.querySelector('.goiy strong')"; khong = lambda pg: not cho(pg, co, 4)
+        vao_ = lambda pg, kind, moves, **k: pg.evaluate("g=>T_.van(g)", dict(kind=kind, lv='de', rated=False, wait=False, me='w', start=CHUAN, moves=moves) | k)
+        pg = mo(p)
+        for ten, kind, m in (('Cờ thường', 'thuong', ['e2e4', 'e7e5']), ('Quân ngẫu nhiên', 'ngau', ['d2d4', 'd7d5']), ('Đấu tay đôi', 'dau', ['c2c4', 'c7c5'])):
+            vao_(pg, kind, m); ok(f'{ten}: tới lượt mình là có gợi ý', cho(pg, co) and 'đang nghĩ' not in chu(pg, '.so')); x = pg.evaluate('T_.goiy()'); ok(f'{ten}: có Vì sao và mũi tên trên bàn', pg.locator('.nhan[data-act=why]').count() == 1 and bool(x))
+        vao_(pg, 'thuong', ['g1f3', 'g8f6'], rated=True); ok('Ván tính Elo: không gợi ý', khong(pg))
+        # Đi qua các phần khác dùng chung máy cờ rồi quay về: máy không bị kẹt hay hiểu nhầm luật
+        vao_(pg, 'thap', [], tang=2, hoi=3, lui=1, start='4k3/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQ - 0 1'); ok('Leo tháp: chưa hỏi thì không gợi ý', khong(pg)); pg.click('.nhan[data-act=thapHoi]'); ok('Leo tháp: hỏi thì có', cho(pg, co))
+        vao_(pg, 'dau', ['b1c3', 'b8c6']); ok('sau Leo tháp vẫn có gợi ý', cho(pg, co))
+        pg.evaluate("T_.act('tap','fork')"); pg.wait_for_timeout(200); pg.evaluate("T_.tap('a2a3')") if pg.evaluate("T_.cur().get('a2')?.color===T_.cur().turn()&&T_.cur().moves({square:'a2'}).includes('a3')") else None
+        vao_(pg, 'thuong', ['f2f4', 'f7f5']); ok('sau Sổ kĩ năng vẫn có gợi ý', cho(pg, co)); pg.context.close()
+
     if chuong('Khai cuộc, thế cờ, bàn cờ'):
         pg = mo(p, hash='#khai-cuoc'); ok('mở thẳng khai cuộc', 'Khi bạn cầm Trắng' in chu(pg)); pg.click('[data-peek=y]'); pg.wait_for_timeout(400); ok('vào bài', 'Khai cuộc Ý' in chu(pg)); pg.click('.nhan[data-act=go]'); pg.wait_for_timeout(200); ok('xem nước đầu', '1. e4' in chu(pg)); pg.click('.khay [data-act=train]'); pg.wait_for_timeout(200); di(pg, 'd2', 'd4'); pg.wait_for_timeout(100)
         ok('báo nước sai bài', 'không phải nước của bài' in chu(pg) or 'thuộc biến khác' in chu(pg)); di(pg, 'e2', 'e4'); ok('đối thủ tự đáp trong bài', cho(pg, 'T_.L.ply===2', 5)); pg.click('.khay [data-act=ve]'); pg.wait_for_timeout(200); ok('quay lại danh sách', 'Khi bạn cầm Trắng' in chu(pg)); pg.keyboard.press('Escape'); pg.wait_for_timeout(200); ok('Esc về sảnh', 'Hôm nay chơi gì' in chu(pg))
