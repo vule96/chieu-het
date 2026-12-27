@@ -1,0 +1,19 @@
+[package]
+name = "chieu-het"
+version = "4.0.0"
+description = "Cờ vua 3D trên bàn gỗ"
+license = "GPL-3.0-or-later"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

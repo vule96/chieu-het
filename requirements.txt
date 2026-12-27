@@ -1,0 +1,9 @@
+# Chỉ cần khi vẽ lại ảnh, tạo lại khối quân cờ hoặc chạy kiểm thử. Game và app không dùng Python.
+numpy
+scipy
+scikit-image
+matplotlib
+pillow
+opencv-python-headless
+fast-simplification
+playwright

@@ -1,0 +1,17 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+.DS_Store
+__pycache__/
+.venv/
+# kết quả trung gian của các script vẽ và kiểm thử
+do-hoa/ban-go/tho/
+kiem-thu/anh/
+mo-hinh/*.npz
+mo-hinh/*.bin
+mo-hinh/*.json
+mo-hinh/*.html
+mo-hinh/xem.png*
+dong-goi/*.exe
+dong-goi/*.dll
+dong-goi/*.ico

@@ -1,0 +1,31 @@
+# Cáo: mõm nhọn, má trắng, mắt lim dim, mũ nỉ nâu cài lông chim
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from khuon import *
+moi()
+EY, ER = (.40, -.72, .12), (.165, .125, .175)
+dau = han([cau((0, .05, .06), (.90, .84, .78)), doi((.46, -.12, -.20), (.44, .46, .34)), doi((.80, .10, -.20), (.17, .22, .40), (6, 104, 0), nhon=.92), doi((.66, .06, -.42), (.15, .20, .36), (6, 134, 0), nhon=.92), cau((0, -.62, -.16), (.42, .56, .32)), cau((0, -1.06, -.17), (.25, .44, .20)), doi((.17, -1.0, -.25), (.16, .28, .13)), cau((0, .15, -.85), (.60, .56, .5)), cau((0, .1, -1.95), (1.05, .85, .95)), tai(.55, .98, r=(.34, .15, .66), nga=16)], 'Dau', .03, 8)
+MIENG = [(0, -1.44, -.16), (0, -1.41, -.27), (-.10, -1.35, -.345), (-.24, -1.16, -.36), (-.37, -.94, -.27), (-.47, -.80, -.13)]; MIENG2 = [(0, -1.41, -.27), (.09, -1.35, -.34), (.20, -1.16, -.365), (.30, -.98, -.33)]
+trang = lambda p: np.maximum.reduce([ss(.10, -.06, p[:, 2] + .16 * ss(-.5, -1.2, p[:, 1]) - .30 * np.abs(p[:, 0]) * (p[:, 1] > -.9)) * ss(.15, -.35, p[:, 1]) * ss(-1.3, -1.0, p[:, 2] + 0), ss(1.05, .8, ell(p, (0, -.75, -1.45), (.55, .6, .65)))])
+taitrong = lambda p: ss(1.0, .75, ell(np.abs(p) * [1, 0, 1] + p * [0, 1, 0], (.55, -.06, .98), (.17, .16, .42)))
+to(dau, tron('#f0701c', (lambda p: ss(1.15, 1.42, p[:, 2]), '#2b1a16'), (lambda p: taitrong(p) * (p[:, 1] < .10), '#f7efe8'), (trang, '#fbf7f3'))); mac(dau, vl('Da cao', nham=.7))
+lung = lambda p: np.stack([p[:, 0] * .55, np.full(len(p), .75), -.35 + p[:, 2] * .35], 1)
+mac(long_(dau, 150000, .095, .0048, chai=lung, mat=lambda p: np.clip(.45 + .55 * ss(-1.15, -.3, p[:, 1]), 0, 1) * quang(p, (EY, (.17, .20, .175), .95, 1.35), ((0, -1.46, -.08), (.16, .13, .12), .9, 1.3)) * ss(.02, .055, np.minimum(cach(p, MIENG), cach(p, MIENG2))) * ss(-1.15, -.95, p[:, 2])), vl('Long cao', nham=.6))
+mac(cau((0, -1.47, -.085), (.135, .10, .095)), vl('Mui', '#17100f', nham=.18, coat=.8))
+mieng = vl('Mieng', '#3a1712', nham=.6)
+mac(ong('Mieng', MIENG, [.016, .018, .024, .026, .024, .010]), mieng); mac(ong('Mieng2', MIENG2, [.018, .022, .022, .008]), mieng)
+mat_(EY, ER, 24, dom=(-.05, .035)); mi(EY, ER, 24, 9, -.22, vl('Mi cao', '#d85d12', nham=.7, sheen=.3), duoi=-.70)
+# lông mày
+mac(ong('May1', [(-.20, -.93, .37), (-.36, -.92, .50), (-.56, -.74, .47)], [.022, .046, .012]), vl('May', '#5a2410', nham=.8)); mac(ong('May2', [(.20, -.92, .34), (.38, -.87, .37), (.56, -.72, .30)], [.022, .046, .012]), vl('May', '#5a2410', nham=.8))
+ni = vl('Ni nau', '#5d4a41', nham=.85, sheen=.6, go=.3, go_ti=45); do = vl('Ni xanh', '#2f5f50', nham=.8, sheen=.5, go=.3, go_ti=45)
+def chop(p):   # mũ Robin Hood: mũi nhọn vươn ra trước, sau hết lên
+    y = p[:, 1]; f = ss(-.1, -1.0, y); g = ss(.1, .9, y); return np.stack([p[:, 0] * (1 - .72 * f), y - .66 * f, p[:, 2] - .16 * f + .30 * g], 1)
+mu = cau((0, 0, .02), (.70, .80, .50)); nan(mu, lambda p: chop(np.stack([p[:, 0], p[:, 1], np.maximum(p[:, 2], -.05) + .16 * np.exp(-((p[:, 1] - .1) / .3) ** 2) * (p[:, 2] > 0) - .10 * np.exp(-(p[:, 0] / .16) ** 2) * (p[:, 2] > .2)], 1)))
+vm = tien('Vanh mu', [(.70, -.06), (.80, -.04), (.90, .06), (.96, .20), (.93, .215), (.84, .12), (.72, .06)], min_=2); nan(vm, lambda p: chop(np.stack([p[:, 0] * .98, p[:, 1] * 1.10, p[:, 2]], 1)))
+dai = ong('Dai', [tuple(q) for q in chop(np.array([(math.cos(a) * .735, math.sin(a) * .84, .13) for a in np.linspace(0, 2 * math.pi, 26)[:-1]]))], .05, kin=True)
+MU = Matrix.Translation((0, .16, .72)) @ Euler((R(-7), R(5), 0)).to_matrix().to_4x4()
+for o, m_ in ((mu, ni), (vm, ni), (dai, do)): o.data.transform(MU); mac(o, m_)
+long_chim('Long vu', (.62, .05, .92), (.86, 1.15, 1.98), (.98, .30, 1.62), .17, xoay=70)
+ao = han([cau((math.cos(a) * .78, math.sin(a) * .70 + .10, -1.00 - .12 * (1 - math.sin(a)) * .5), (.25, .27, .21)) for a in np.linspace(0, 2 * math.pi, 22)[:-1]] + [cau((0, .12, -2.0), (1.22, 1.0, .86))], 'Ao choang', .035, 9); mac(ao, ni)
+mac(tien('Ghim', [(0, .06), (.10, .055), (.155, .03), (.17, 0), (.15, -.02)], v=(-.02, -.88, -1.14), xoay=(80, 0, 0)), vl('Thep', '#d4dee8', nham=.22, kim=1))
+phong(22, ngam=(.02, -.12, .14), cao=.35)
+chup('nv-vua')

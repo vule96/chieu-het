@@ -1,0 +1,16 @@
+{
+  "name": "chieu-het",
+  "private": true,
+  "version": "4.0.0",
+  "description": "Cờ vua 3D trên bàn gỗ cho người mới chơi",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icon": "tauri icon icon.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

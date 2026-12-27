@@ -1,0 +1,6 @@
+Bốn bộ chữ dùng trong game, đều theo giấy phép SIL Open Font License 1.1 (https://openfontlicense.org):
+
+Patrick Hand       Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
+Fraunces           Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+Be Vietnam Pro     Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)
+Barlow Condensed   Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)

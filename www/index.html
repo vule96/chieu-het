@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chiếu Hết</title>
+<meta name="claude:search" content="Chiếu Hết (Checkmate): game cờ vua 3D trên bàn gỗ, có Cụ Rùa chỉ bài cho người mới, hai ngôn ngữ Việt và Anh. Bốn kiểu chơi: cờ thường, quân ngẫu nhiên, đấu tay đôi góc nhìn thứ nhất, leo tháp tám tầng luật lạ. Sổ kĩ năng với 141 thế để tập, phim trận đấu lưu thành video, bàn gỗ sáng tối theo giờ. Đấu với máy bốn cấp, tính Elo, phân tích từng nước, học khai cuộc và chiến thuật, 17 bàn cờ. 3D chess game, chess trainer for beginners, first person duel chess, chess tower climb, tactics practice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="giao-dien.css">
+</head>
+<body>
+<div id="app">
+<h1 class="an">Chiếu Hết</h1>
+<section id="stage" aria-label="Bàn cờ">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="badge" hidden></div>
+  <div id="grid" role="grid" aria-label="Bàn cờ, dùng phím mũi tên để di chuyển và Enter để chọn"></div>
+</section>
+<div id="rem" aria-hidden="true"></div>
+<main id="ui"></main>
+<div id="over"></div>
+<div id="dau" hidden></div>
+<div id="phim" hidden></div>
+<div id="say" class="an" aria-live="polite"></div>
+<div id="load"><img alt="" width="1156" height="493"><div class="thanh" role="progressbar"><i id="loadp" style="--w:0%"></i></div></div>
+</div>
+<script src="khoi.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

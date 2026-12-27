@@ -1,0 +1,2 @@
+# Luôn xuống dòng kiểu LF, kể cả khi lấy mã về trên Windows: script .sh hỏng nếu bị đổi sang CRLF
+* text=auto eol=lf
