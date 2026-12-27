@@ -189,6 +189,7 @@ Sửa code game thì chạy `choi.py`. Sửa `explain.js`, `kinang.js`, `khaicuo
 
 ## Bản đã giao
 
+- Repo: https://github.com/vule96/chieu-het. Ra bản mới thì tạo Release với tag `v<phiên bản>` và đính kèm bộ cài trong `Chieu-Het-Windows.zip`. Giữ đúng tên file này: link tải trong README là `releases/latest/download/Chieu-Het-Windows.zip`, đổi tên là link hỏng.
 - Bản Mac 2.0.0 là file `.app` trong zip, ký ad-hoc, chạy cả chip Apple lẫn Intel.
 - Bản Windows đóng bằng `dong-goi/setup.nsi`, cài vào `%LOCALAPPDATA%\Programs\Chieu Het`, cài đè lên bản cũ được. Bộ cài do `npm run build` tạo dùng thư mục cài và mục gỡ riêng, nên muốn chuyển sang nó thì gỡ bản cũ trước. Elo vẫn còn vì nằm theo `identifier`.
 - Bản chơi trên web là một artifact của tài khoản Claude đã làm game, không nằm trong thư mục này. Các đoạn `window.claude` trong `app.js` chỉ chạy ở đó; trong app và trình duyệt thường chúng tự bỏ qua.

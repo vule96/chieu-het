@@ -4,6 +4,14 @@ Game cờ vua 3D trên bàn gỗ cho Windows và Mac, tiếng Việt và tiếng
 
 ![Sổ kĩ năng, Leo tháp, đấu tay đôi, Phim trận đấu và bàn gỗ buổi tối](docs/gioi-thieu.jpg)
 
+## Tải về
+
+**[Tải bản Windows](https://github.com/vule96/chieu-het/releases/latest/download/Chieu-Het-Windows.zip)** (6 MB, Windows 10 và 11, 64-bit). Giải nén rồi chạy file bên trong. Windows có thể cảnh báo vì [app chưa ký số](#app-chưa-ký-số).
+
+Mac chưa có bản dựng sẵn, xem [Chạy và đóng gói](#chạy-và-đóng-gói). Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/chieu-het/releases).
+
+## Trong game có gì
+
 Bốn kiểu ván:
 
 - **Cờ thường**: đấu máy bốn cấp. Có Cụ Rùa chỉ từng nước, chấm đúng hay chưa và giải thích vì sao: đang dùng kĩ năng gì, bản chất của nó, ván đang vào khai cuộc nào. Hoặc đấu tính Elo không trợ giúp.
